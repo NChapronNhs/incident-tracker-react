@@ -1,0 +1,11 @@
+{
+  "foundryUrl": "https://nchapron.euw-3.palantirfoundry.co.uk",
+  "site": {
+    "application": "ri.third-party-applications.main.application.4e8717f6-832a-4b00-beb2-b06823cc188a",
+    "directory": "./dist",
+    "autoVersion": {
+      "type": "git-describe",
+      "tagPrefix": ""
+    }
+  }
+}
