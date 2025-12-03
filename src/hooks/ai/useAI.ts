@@ -18,7 +18,7 @@ function useAi() {
       return await Sessions.create(
         client,
         "ri.aip-agents..agent.813376ae-ceb9-40fb-a551-7f462f02cac1",
-        { agentVersion: "1.0" },
+        { agentVersion: "3.0" },
         { preview: true },
       );
     } catch (err) {

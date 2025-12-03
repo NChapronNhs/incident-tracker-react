@@ -1,6 +1,6 @@
 import useAI from "@Hooks/ai/useAI.ts";
 import React, { useEffect, useState } from "react";
-import { Button, Textarea, TextInput } from "nhsuk-react-components";
+import { Button, TextInput } from "nhsuk-react-components";
 import HeroSection from "@/components/shared/HeroSection.tsx";
 import Section from "@Layout/Section.tsx";
 import Layout from "@Layout/Layout.tsx";
