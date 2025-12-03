@@ -15,11 +15,11 @@ interface User {
 const Layout = ({ children }: LayoutProps) => {
   const user: User | null = { username: "john Smith" };
 
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, handleLogout } = useAuth();
 
   return (
     <>
-      <Header showNav={isAuthenticated} user={user} />
+      <Header showNav={isAuthenticated} user={user} onLogout={handleLogout} />
       {children}
       <Footer />
     </>

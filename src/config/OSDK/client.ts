@@ -9,7 +9,9 @@ function getMetaTagContent(tagName: string): string {
     throw new Error(`Meta tag ${tagName} not found or empty`);
   }
   if (value.match(/%.+%/)) {
-    throw new Error(`Meta tag ${tagName} contains placeholder value. Please add ${value.replace(/%/g, "")} to your .env files`);
+    throw new Error(
+      `Meta tag ${tagName} contains placeholder value. Please add ${value.replace(/%/g, "")} to your .env files`,
+    );
   }
   return value;
 }
@@ -21,6 +23,8 @@ const ontologyRid = getMetaTagContent("osdk-ontologyRid");
 const scopes = [
   "api:use-ontologies-read",
   "api:use-ontologies-write",
+  "api:use-aip-agents-read",
+  "api:use-aip-agents-write",
   "api:use-mediasets-read",
   "api:use-mediasets-write",
 ];
@@ -35,10 +39,6 @@ export const auth: PublicOauthClient = createPublicOauthClient(
 /**
  * Initialize the client to interact with the Ontology SDK
  */
-const client: Client = createClient(
-  foundryUrl,
-  ontologyRid,
-  auth,
-);
+const client: Client = createClient(foundryUrl, ontologyRid, auth);
 
 export default client;
