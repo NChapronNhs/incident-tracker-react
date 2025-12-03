@@ -55,9 +55,7 @@ const Header = ({
           {user && (
             <>
               {onLogout && (
-                <NHSHeader.NavItem href="#" onClick={onLogout}>
-                  Logout
-                </NHSHeader.NavItem>
+                <NHSHeader.NavItem onClick={onLogout}>Logout</NHSHeader.NavItem>
               )}
             </>
           )}
