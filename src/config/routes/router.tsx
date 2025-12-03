@@ -10,6 +10,7 @@ import IncidentDetailPage from "@Pages/incident/IncidentDetailPage.tsx";
 import IncidentCreatePage from "@Pages/incident/IncidentCreatePage.tsx";
 
 import ReportsPage from "@Pages/report/ReportsPage.tsx";
+import AssistantPage from "@Pages/assistant/AssistantPage.tsx";
 
 export const router = createBrowserRouter(
   [
@@ -22,7 +23,7 @@ export const router = createBrowserRouter(
           element: <IncidentsListPage />,
         },
         {
-          path: "/details/:id",
+          path: "/incident/:id",
           element: <IncidentDetailPage />,
         },
         {
@@ -32,6 +33,10 @@ export const router = createBrowserRouter(
         {
           path: "/reports",
           element: <ReportsPage />,
+        },
+        {
+          path: "/assistant",
+          element: <AssistantPage />,
         },
       ],
     },

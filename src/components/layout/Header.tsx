@@ -1,6 +1,6 @@
-import React, { useState } from "react";
 import { Header as NHSHeader } from "nhsuk-react-components";
 import { MAIN_NAVIGATIONS } from "@/config/contants/navigations.ts";
+import { useNavigate } from "react-router-dom";
 
 interface UserInfo {
   username?: string;
@@ -13,41 +13,30 @@ interface HeaderProps {
   showNav?: boolean;
 }
 
-const Header = ({
-  user,
-  onSearch,
-  onLogout,
-  showNav,
-  ...rest
-}: HeaderProps) => {
-  const [searchTerm, setSearchTerm] = useState("");
+const Header = ({ user, onLogout, showNav, ...rest }: HeaderProps) => {
+  const navigate = useNavigate();
 
-  const handleSearch = (e?: React.FormEvent) => {
-    e?.preventDefault();
-    onSearch?.(searchTerm);
+  const navigateToMain = () => {
+    navigate("/", { replace: true });
+  };
+
+  const navigateToPath = (path: string) => () => {
+    navigate(path, { replace: true });
   };
   return (
     <NHSHeader {...rest}>
       <NHSHeader.Container>
         <div className="flex gap-4 items-center">
-          <NHSHeader.Logo href="/" />
-          <NHSHeader.ServiceName href="/">
+          <NHSHeader.Logo onClick={navigateToMain} />
+          <NHSHeader.ServiceName onClick={navigateToMain}>
             Incident Tracker
           </NHSHeader.ServiceName>
         </div>
-        <NHSHeader.Search
-          aria-label="Search NHS website"
-          value={searchTerm}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setSearchTerm(e.target.value)
-          }
-          onSubmit={handleSearch}
-        />
       </NHSHeader.Container>
       {showNav && (
         <NHSHeader.Nav>
           {MAIN_NAVIGATIONS.map((item, index) => (
-            <NHSHeader.NavItem key={index} href={item.path}>
+            <NHSHeader.NavItem key={index} onClick={navigateToPath(item.path)}>
               {item.label}
             </NHSHeader.NavItem>
           ))}
@@ -55,9 +44,7 @@ const Header = ({
           {user && (
             <>
               {onLogout && (
-                <NHSHeader.NavItem href="#" onClick={onLogout}>
-                  Logout
-                </NHSHeader.NavItem>
+                <NHSHeader.NavItem onClick={onLogout}>Logout</NHSHeader.NavItem>
               )}
             </>
           )}
