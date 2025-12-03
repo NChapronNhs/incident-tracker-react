@@ -1,11 +1,8 @@
-import React, { useEffect, useState } from "react";
-import {
-  IncidentFormProps,
-  IncidentFormValues,
-} from "@/components/incident/IncidentForm.tsx";
+import React, { useState } from "react";
+
 import { Select, Textarea, TextInput } from "nhsuk-react-components";
 
-export interface IncidentDetailsValues {
+export interface IncidentDetailValues {
   id: string;
   title: string;
   description: string;
@@ -14,50 +11,40 @@ export interface IncidentDetailsValues {
   userId: string;
   category: string[];
   dueDate: string;
+  createdAt?: string;
 }
 
-export interface IncidentDetailsProps {
-  initialValues: IncidentDetailsValues;
-  onSubmit: (values: IncidentDetailsValues) => void;
-  onCancel?: () => void;
-  isSubmitting?: boolean;
-  availableStatuses?: string[];
-  availablePriorities?: string[];
-  availableCategories?: string[];
+export interface IncidentDetailProps {
+  values: IncidentDetailValues;
+  onStatusChange: (newStatus: string) => void;
+  onPriorityChange: (newPriority: string) => void;
 }
 
 const DEFAULT_STATUSES = ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"];
 const DEFAULT_PRIORITIES = ["LOW", "MEDIUM", "HIGH", "CRITICAL"];
 
-const IncidentDetailView: React.FC<IncidentFormProps> = ({
-  initialValues,
-  onSubmit,
+const IncidentDetailView: React.FC<IncidentDetailProps> = ({
+  values,
+  onStatusChange,
+  onPriorityChange,
 }) => {
-  const [values, setValues] = useState<IncidentFormValues>({
-    title: initialValues!.title ?? "",
-    description: initialValues?.description ?? "",
-    status: initialValues?.status ?? "OPEN",
-    priority: initialValues?.priority ?? "MEDIUM",
-    userId: initialValues?.userId ?? "John Smith",
-    category: initialValues?.category ?? [],
-    dueDate: initialValues?.dueDate ?? "12/12/2025",
-  });
+  const [status, setStatus] = useState(values.status);
+  const [priority, setPriority] = useState(values.priority);
 
-  useEffect(() => {
-    setValues({
-      title: initialValues!.title ?? "",
-      description: initialValues?.description ?? "",
-      status: initialValues?.status ?? "OPEN",
-      priority: initialValues?.priority ?? "MEDIUM",
-      userId: initialValues?.userId ?? "John Smith",
-      category: initialValues?.category ?? [],
-      dueDate: initialValues?.dueDate ?? "12/12/2025",
-    });
-  }, [initialValues]);
+  const handleStatusChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const newStatus = event.target.value;
+    setStatus(newStatus);
+    onStatusChange(newStatus);
+  };
 
-  console.log(initialValues);
+  const handlePriorityChange = (
+    event: React.ChangeEvent<HTMLSelectElement>,
+  ) => {
+    const newPriority = event.target.value;
+    setPriority(newPriority);
+    onPriorityChange(newPriority);
+  };
 
-  onSubmit(values);
   return (
     <div>
       <h1>{values.title}</h1>
@@ -74,7 +61,8 @@ const IncidentDetailView: React.FC<IncidentFormProps> = ({
             label="Status"
             name="status"
             labelProps={{ size: "m" }}
-            value={values.status}
+            value={status}
+            onChange={handleStatusChange}
           >
             {DEFAULT_STATUSES.map((status) => (
               <Select.Option key={status} value={status}>
@@ -91,8 +79,8 @@ const IncidentDetailView: React.FC<IncidentFormProps> = ({
             label="Priority"
             name="priority"
             labelProps={{ size: "m" }}
-            value={values.priority}
-            disabled
+            value={priority}
+            onChange={handlePriorityChange}
           >
             {DEFAULT_PRIORITIES.map((priority) => (
               <Select.Option key={priority} value={priority}>

@@ -169,7 +169,7 @@ function useAi() {
           setAiReply((prev) => prev + chunk); // update UI progressively
         });
 
-        return fullText; // final full answer
+        return fullText;
       } catch (err) {
         if (err instanceof PalantirApiError) {
           console.error(err.errorName);
@@ -191,6 +191,7 @@ function useAi() {
     blockingContinue,
     getContentByRid,
     getStreamingByRid,
+    aiReply,
     error,
   };
 }
